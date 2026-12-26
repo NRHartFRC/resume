@@ -1,233 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solid Design Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #5c5c5c;
-            padding: 20px;
-        }
-
-        h1 {
-            font-size: 56px;
-            color: #f8f8f8;
-            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.862);
-            font-family: 'Arial', sans-serif; /* Change the font family to your desired font */
-            font-weight: bold; /* Make the text bold */
-            text-transform: uppercase; /* Convert text to uppercase */
-            text-align: center;
-            animation: pulse 3s infinite;
-        }
-
-        @keyframes pulse {
-        0% {
-            transform: scale(0.7);
-        }
-        50% {
-            transform: scale(1);
-        }
-        100% {
-            transform: scale(0.7);
-        }
-        }
-
-        .portfolio-items {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .portfolio-item {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 25px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-            max-width: 100%; /* Limit the maximum width of the item */
-            transform: scale(0.75);
-        }
-
-        .portfolio-item:hover {
-            transform: scale(0.8);
-            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .portfolio-image {
-            width: 100%; /* Make sure the image takes up the full width of the item */
-            height: auto;
-            transition: filter 0.5s;
-        }
-
-        .portfolio-item:hover .portfolio-image {
-            filter: grayscale(50%);
-        }
-
-        .portfolio-title {
-            font-size: 18px;
-            text-align: center;
-            font-weight: bold;
-            margin: 10px 0;
-            padding: 10px;
-        }
-
-        .portfolio-item:hover .portfolio-title {
-            transform: scale(1.05);
-            color: black;
-        }
-
-        .return-button {
-            display: block;
-            padding: 10px 20px;
-            background-color: #007bff; /* Button background color */
-            color: #fff; /* Button text color */
-            text-decoration: none; /* Remove underline on the link */
-            border-radius: 25px; /* Add rounded corners */
-            font-weight: bold; /* Make text bold */
-            justify-content: center;
-            text-align: center;
-            transition: background-color 0.3s ease; /* Add a hover effect */
-        }
-
-        .return-button:hover {
-            background-color: #0056b3; /* Change background color on hover */
-        }
-    </style>
-
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="favicon.ico">
-
-
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machine Design &amp; Tooling | Nicholas Rombach</title>
+<meta name="description" content="Nicholas Rombach’s mechanical design portfolio. Explore machining fixtures, automated equipment and assembly stations through CAD models and production photos.">
+<link rel="icon" href="/resume/favicon.ico">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112c38;--teal:#006e70;--line:#d5e0e2;--muted:#495f69}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,sans-serif;background:#fdfefd}
+header,main,footer{width:min(1180px,90%);margin:auto}
+header,footer,.bar,.controls,.identity{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);font-weight:650}
+footer{border-top:1px solid var(--line);margin-top:64px}
+.logo{width:37px;height:37px;background:var(--ink);color:white;display:grid;place-items:center;border-radius:6px;font-size:15px;letter-spacing:-.05em}
+a{color:var(--teal);text-underline-offset:5px;text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,5vw,74px);letter-spacing:-.058em;line-height:1.05;margin:10px 0 34px;font-weight:670}
+h1 span{color:var(--teal)}
+.label{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;color:var(--teal);letter-spacing:.095em}
+.intro{margin-top:44px}
+.feature{display:grid;grid-template-columns:39% 61%;background:var(--ink);border-radius:14px;overflow:hidden;color:white}
+.feature .copy{grid-area:1/1;padding:clamp(25px,3.2vw,48px);align-self:center}
+.feature .label{color:#79dfd1}
+h2{font-size:clamp(28px,2.55vw,40px);line-height:1.12;letter-spacing:-.037em}
+.feature h2{margin:14px 0}
+p{color:var(--muted)}
+.feature p{color:#d6e4e8}
+.visual{position:relative;background:#edf3f4;overflow:hidden;border-radius:10px;aspect-ratio:1.65}
+.feature .visual{aspect-ratio:auto;border-radius:0;background-color:#eff5f6;background-image:linear-gradient(#17405a0b 1px,transparent 1px),linear-gradient(90deg,#17405a0b 1px,transparent 1px);background-size:28px 28px}
+.cover,.cover img{height:100%;width:100%;display:block}
+.cover{position:absolute;inset:0}
+.cover img{object-fit:contain;padding:5%}
+.cover img.photo{object-fit:cover;padding:0}
+.feature img.photo{object-fit:contain;background:#e2ebed}
+.cover span{position:absolute;right:14px;top:14px;background:white;color:var(--ink);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:21px;box-shadow:0 1px 5px #12243322}
+.cover:hover span,.cover:focus-visible span{background:var(--teal);color:white}
+.cover:focus-visible{outline-offset:-4px}
+button{font:inherit;font-size:14px;cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;padding:9px 14px;font-weight:550}
+button:hover{border-color:currentColor}
+.tabs{margin-top:26px}
+.tabs,.filters,.controls{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border-color:#64818a;font-size:13px;padding:9px 11px}
+.tabs button[aria-pressed=true],.tabs button:hover{background:#fff;color:var(--ink)}
+.bar{margin:48px 0 24px;flex-wrap:wrap}
+.filters button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 26px}
+.grid .label{margin:18px 0 6px;font-size:11px}
+h3{font-size:22px;letter-spacing:-.03em;line-height:1.2;margin-bottom:9px}
+.grid p{font-size:15px}
+[hidden]{display:none!important}
+dialog{width:min(1200px,96vw);padding:16px;border:none;border-radius:12px;color:var(--ink);max-height:96dvh}
+dialog::backdrop{background:#06181fee}
+.stage{overflow:auto;height:65vh;margin:14px 0;background:#eff3f5}
+.stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
+.stage.zoom img{width:200%;height:auto;cursor:zoom-out}
+.controls{gap:10px}
+#caption{flex:1;text-align:center;font-size:14px}
+@media(max-width:970px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.feature{grid-template-columns:45% 55%}
+}
+@media(max-width:740px){
+.feature,.grid{grid-template-columns:1fr}
+.feature .copy{grid-area:auto}
+.feature .visual{aspect-ratio:1.9}
+header,footer{font-size:14px}
+.intro{margin-top:30px}
+h1{margin-bottom:24px}
+.bar{margin-top:34px;gap:18px}
+.filters button,.tabs button{padding:10px 8px;font-size:12px}
+.grid{gap:30px}
+.stage{height:54vh}
+#caption{flex-basis:100%;order:-1}
+dialog strong{flex:1}
+}
+</style>
 </head>
-<body>
-    <h1>My Design Portfolio</h1>
-    <div class="portfolio-items"></div>
-        <a data-fancybox="portfolio" href="/resume/CAD/sawmachinecad.jpg" data-caption="Saw and Deburr Machine Solid Model">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5341.png" alt="saw machine">
-                <div class="portfolio-title">Semi-Automated Saw & Deburr Machine</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/sawmachine.jpg" data-caption="Saw and Deburr Machine for Robot Cell" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5272.png" data-caption="4th Axis Machine Fixture with Milled Part">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5272.png" alt="4th axis mach fix">
-                <div class="portfolio-title">4th Axis Machine Fixture</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/f5272nopart.png" data-caption="4th Axis Machine Fixture without Part" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/CAD/bumperbeamRHSmachfix.jpg" data-caption="Installed 4th Axis Machine Fixture RHS" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5407.png" data-caption="Compound Angle Elu Saw Fixture">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5407.png" alt="elu saw fix">
-                <div class="portfolio-title">Semi-Automated Compound Angle Saw Fixture</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/f5407nopart.png" data-caption="Elu Saw Machine Fixture without Part" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5444.png" data-caption="Assembly, Part Mark, and Automated Quality Inspection Station">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5444.png" alt="assembly station">
-                <div class="portfolio-title">Assembly, Part Mark, and Quality Inspection Station</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/assemblystation.png" data-caption="Assembly Machine with Ancillaries" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5238.png" data-caption="Assembly and Component Fixation Machine">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5238.png" alt="dimple machine">
-                <div class="portfolio-title">Assembly Machine</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/f5238transparent.png" data-caption="Assembly and Component Fixation Machine Transparent Part" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5263close.png" data-caption="Assembly, Component Fixation, and Part Mark Machine">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5263.png" alt="crimp machine">
-                <div class="portfolio-title">Assembly and Part Mark Machine</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/crimpmachine.jpg" data-caption="Assembly Machine before Electrical and Plumbing" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/CAD/crimpmachine2.jpg" data-caption="Assembly Machine in Production" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5427.png" data-caption="Production Drill Table Model">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5427.png" alt="drill table">
-                <div class="portfolio-title">Drill Table</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/drilltable.png" data-caption="Production Drill Table Electrified and Plumbed" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/scrapbin.png" data-caption="Scrap Bin for Non-Conforming Assemblies">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/scrapbin.png" alt="scrap bin">
-                <div class="portfolio-title">Scrap Bin</div>
-            </div>
-        </a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5222.png" data-caption="Crush Can Part Marking Machine Model">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5222.png" alt="part mark">
-                <div class="portfolio-title">Part Mark Machine</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/crushcanpartmark.jpg" data-caption="Semi-Automated Park Marking Machine" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5298.png" data-caption="Robot Saw Fixture with Part">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5298.png" alt="robosaw fix">
-                <div class="portfolio-title">Robot Saw Fixture</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/robosawmachfix.jpg" data-caption="Teach Pendant Robot Saw Machine Fixture" style="display: none;"></a>
-
-
-        <a data-fancybox="portfolio" href="/resume/CAD/f5264.png" data-caption="4th Axis Machine Fixture with Part">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5264.png" alt="4th axis fixture">
-                <div class="portfolio-title">4th Axis Machine Fixture</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/f5264machfix.png" data-caption="4th Axis Machine Fixture without Part" style="display: none;"></a>
-
-        
-        <a data-fancybox="portfolio" href="/resume/CAD/f5384.png" data-caption="Automated Flare and Drill Machine without Part">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/CAD/f5384.png" alt="flare and drill">
-                <div class="portfolio-title">Automated Flare/Notch and Drill Machine</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/CAD/f5384withpart.png" data-caption="Automated Flare and Drill Machine with Part" style="display: none;"></a>
-
-    </div>
-
-    <a href="https://nrhartfrc.github.io/resume/" class="return-button">← Return to Resume</a>
-
-    <script>
-        $(document).ready(function () {
-            $('[data-fancybox="portfolio"]').fancybox({
-                buttons: [
-                    "zoom",
-                    "slideShow",
-                    "fullScreen",
-                    "download",
-                    "thumbs",
-                    "close"
-                ],
-                loop: true
-            });
-        });
-    </script>
+<body id="top">
+<header><div class="identity"><span class="logo" aria-hidden="true">NR</span>Nicholas Rombach</div><a href="/resume/">Résumé ↗</a></header>
+<main>
+<div class="intro label">Mechanical engineering portfolio</div>
+<h1>Machine design <span>&amp; tooling</span></h1>
+<article class="feature" data-group="Workholding">
+  <div class="visual"><a class="cover" href="/resume/CAD/f5272.png" data-caption="Beam loaded in the fixture"><img src="/resume/CAD/f5272.png" alt="Beam loaded in the fixture" loading="eager"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5272nopart.png" data-caption="Fixture with the beam removed">Fixture with the beam removed</a>
+    <a hidden href="/resume/CAD/bumperbeamRHSmachfix.jpg" data-caption="Right-hand fixture installed in the machine">Right-hand fixture installed in the machine</a></div>
+  <div class="copy"><div class="label">Featured project</div><h2>Fourth-axis machining fixture</h2><p>The fixture supports a curved beam along its profile while leaving the upper face accessible for machining.</p>
+  <div class="tabs" hidden></div></div>
+ </article>
+<section aria-labelledby="more">
+<div class="bar"><h2 id="more">More projects</h2>
+<div class="filters" role="group" aria-label="Filter more projects" hidden></div></div>
+<div class="grid">
+<article data-group="Assembly">
+  <div class="visual"><a class="cover" href="/resume/CAD/crimpmachine2.jpg" data-caption="Tooling in production"><img class="photo" src="/resume/CAD/crimpmachine2.jpg" alt="Tooling in production" loading="eager"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5263.png" data-caption="Complete station model">Complete station model</a>
+    <a hidden href="/resume/CAD/f5263close.png" data-caption="Tooling detail">Tooling detail</a>
+    <a hidden href="/resume/CAD/crimpmachine.jpg" data-caption="Mechanical build before wiring and plumbing">Mechanical build before wiring and plumbing</a></div>
+  <div class="copy"><div class="label">Assembly &nbsp; / &nbsp; 4 views</div><h3>Assembly and part marking</h3><p>A single station secures components and marks the assembly. Follow the build from the CAD layout to the tooling in production.</p></div>
+ </article>
+<article data-group="Automation">
+  <div class="visual"><a class="cover" href="/resume/CAD/sawmachine.jpg" data-caption="Completed machine and operator controls"><img class="photo" src="/resume/CAD/sawmachine.jpg" alt="Completed machine and operator controls" loading="eager"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5341.png" data-caption="Saw and deburr tooling">Saw and deburr tooling</a>
+    <a hidden href="/resume/CAD/sawmachinecad.jpg" data-caption="Full machine model">Full machine model</a></div>
+  <div class="copy"><div class="label">Automation &nbsp; / &nbsp; 3 views</div><h3>Robotic saw and deburr cell</h3><p>The semi-automated machine combines cutting and deburring in a robot cell. The model shows the tooling behind the enclosure.</p></div>
+ </article>
+<article data-group="Assembly">
+  <div class="visual"><a class="cover" href="/resume/CAD/assemblystation.png" data-caption="Station with auxiliary equipment"><img class="photo" src="/resume/CAD/assemblystation.png" alt="Station with auxiliary equipment" loading="eager"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5444.png" data-caption="Assembly and inspection layout">Assembly and inspection layout</a></div>
+  <div class="copy"><div class="label">Assembly &nbsp; / &nbsp; 2 views</div><h3>Assembly and automated inspection</h3><p>The station combines assembly, part marking and automated quality checks. Compare the base design with the installed equipment.</p></div>
+ </article>
+<article data-group="Automation">
+  <div class="visual"><a class="cover" href="/resume/CAD/f5384withpart.png" data-caption="Machine with workpiece in place"><img src="/resume/CAD/f5384withpart.png" alt="Machine with workpiece in place" loading="lazy"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5384.png" data-caption="Tooling with workpiece removed">Tooling with workpiece removed</a></div>
+  <div class="copy"><div class="label">Automation &nbsp; / &nbsp; 2 views</div><h3>Automated forming and drilling</h3><p>The machine flares, notches and drills a long workpiece. The unloaded view exposes the tooling at both ends.</p></div>
+ </article>
+<article data-group="Workholding">
+  <div class="visual"><a class="cover" href="/resume/CAD/f5407.png" data-caption="Fixture with parts loaded"><img src="/resume/CAD/f5407.png" alt="Fixture with parts loaded" loading="lazy"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5407nopart.png" data-caption="Saw fixture with parts removed">Saw fixture with parts removed</a></div>
+  <div class="copy"><div class="label">Workholding &nbsp; / &nbsp; 2 views</div><h3>Compound-angle saw fixture</h3><p>Two sets of tooling support the parts for semi-automated compound-angle cuts.</p></div>
+ </article>
+<article data-group="Automation">
+  <div class="visual"><a class="cover" href="/resume/CAD/drilltable.png" data-caption="Completed drill table"><img class="photo" src="/resume/CAD/drilltable.png" alt="Completed drill table" loading="lazy"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5427.png" data-caption="Drill table model">Drill table model</a></div>
+  <div class="copy"><div class="label">Automation &nbsp; / &nbsp; 2 views</div><h3>Production drill table</h3><p>The CAD model defines the drill position relative to the workpiece. The completed table shows the electrical and pneumatic routing.</p></div>
+ </article>
+<article data-group="Workholding">
+  <div class="visual"><a class="cover" href="/resume/CAD/f5298.png" data-caption="Loaded fixture model"><img src="/resume/CAD/f5298.png" alt="Loaded fixture model" loading="lazy"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/robosawmachfix.jpg" data-caption="Fixture in the robot cell">Fixture in the robot cell</a></div>
+  <div class="copy"><div class="label">Workholding &nbsp; / &nbsp; 2 views</div><h3>Robot saw fixture</h3><p>The model shows how the parts sit in the fixture. The shop photo shows the fixture in the robot cell.</p></div>
+ </article>
+<article data-group="Assembly">
+  <div class="visual"><a class="cover" href="/resume/CAD/f5238.png" data-caption="Assembly station model"><img src="/resume/CAD/f5238.png" alt="Assembly station model" loading="lazy"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5238transparent.png" data-caption="Tooling visible through the workpiece">Tooling visible through the workpiece</a></div>
+  <div class="copy"><div class="label">Assembly &nbsp; / &nbsp; 2 views</div><h3>Component fastening station</h3><p>The transparent model reveals the interface between the workpiece and the fastening tools.</p></div>
+ </article>
+<article data-group="Automation">
+  <div class="visual"><a class="cover" href="/resume/CAD/f5222.png" data-caption="Part marking machine model"><img src="/resume/CAD/f5222.png" alt="Part marking machine model" loading="lazy"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/crushcanpartmark.jpg" data-caption="Installed marking equipment">Installed marking equipment</a></div>
+  <div class="copy"><div class="label">Automation &nbsp; / &nbsp; 2 views</div><h3>Crush can marking machine</h3><p>A semi-automated station marks automotive crush cans. The two views show the machine frame and the installed tooling.</p></div>
+ </article>
+<article data-group="Workholding">
+  <div class="visual"><a class="cover" href="/resume/CAD/f5264.png" data-caption="Machining setup with a part loaded"><img src="/resume/CAD/f5264.png" alt="Machining setup with a part loaded" loading="lazy"><span aria-hidden="true">↗</span></a>
+    <a hidden href="/resume/CAD/f5264machfix.png" data-caption="Both tooling positions unloaded">Both tooling positions unloaded</a></div>
+  <div class="copy"><div class="label">Workholding &nbsp; / &nbsp; 2 views</div><h3>Dual-position fourth-axis fixture</h3><p>Two sets of clamps share a rotary base. Removing the workpiece from the model reveals the support and clamp layout.</p></div>
+ </article>
+<article data-group="Assembly">
+  <div class="visual"><a class="cover" href="/resume/CAD/scrapbin.png" data-caption="Reject bin model"><img src="/resume/CAD/scrapbin.png" alt="Reject bin model" loading="lazy"><span aria-hidden="true">↗</span></a></div>
+  <div class="copy"><div class="label">Assembly &nbsp; / &nbsp; 1 view</div><h3>Reject bin for assemblies</h3><p>A dedicated bin separates nonconforming assemblies from parts moving through production.</p></div>
+ </article>
+</div>
+</section>
+</main>
+<footer><a href="/resume/">← Back to résumé</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="name">
+<div class="controls"><strong id="name"></strong><button id="zoom">Zoom in</button><button id="close">Close ×</button></div>
+<div class="stage"><img alt=""></div>
+<div class="controls"><button id="prev">← Prev</button><span id="caption" aria-live="polite"></span><button id="next">Next →</button></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s);
+const modal=$('dialog'), stage=$('.stage'), photo=$('.stage img');
+let slides=[], index=0;
+function setZoom(on){
+ stage.classList.toggle('zoom',on);
+ $('#zoom').textContent=on?'Zoom out':'Zoom in';
+ stage.scrollTo(0,0);
+}
+function show(i){
+ index=(i+slides.length)%slides.length;
+ const slide=slides[index];
+ photo.src=slide.url;
+ photo.alt=slide.caption;
+ $('#caption').textContent=(index+1)+' / '+slides.length+' · '+slide.caption;
+ $('#prev').hidden=$('#next').hidden=slides.length===1;
+ setZoom(false);
+}
+$('#close').onclick=()=>modal.close();
+$('#prev').onclick=()=>show(index-1);
+$('#next').onclick=()=>show(index+1);
+photo.onclick=$('#zoom').onclick=()=>setZoom(!stage.classList.contains('zoom'));
+modal.onkeydown=e=>{
+ if(stage.classList.contains('zoom'))return;
+ if(e.key==='ArrowLeft')show(index-1);
+ if(e.key==='ArrowRight')show(index+1);
+};
+function choices(box,labels,change){
+ labels.forEach((label,i)=>{
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.setAttribute('aria-pressed',i===0);
+  b.onclick=()=>{
+   for(const item of box.children)item.setAttribute('aria-pressed',item===b);
+   change(i);
+  };
+  box.append(b);
+ });
+ box.hidden=false;
+}
+document.querySelectorAll('article').forEach(card=>{
+ const links=[...card.querySelectorAll('a')], cover=links[0], img=cover.querySelector('img');
+ const title=card.querySelector('h2,h3').textContent;
+ const views=links.map(a=>({url:a.href,caption:a.dataset.caption}));
+ let selected=0;
+ cover.setAttribute('aria-label','View '+title+' gallery');
+ if(card.matches('.feature'))choices($('.tabs'),['Loaded','Empty','Installed'],i=>{
+  selected=i;
+  cover.href=img.src=views[i].url;
+  img.alt=views[i].caption;
+  img.classList.toggle('photo',i===2);
+ });
+ cover.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||!modal.showModal)return;
+  e.preventDefault();
+  slides=views;
+  $('#name').textContent=title;
+  show(selected);
+  modal.showModal();
+ };
+});
+const cards=[...document.querySelectorAll('.grid article')];
+const groups=['All',...new Set(cards.map(c=>c.dataset.group))];
+choices($('.filters'),groups,i=>cards.forEach(c=>c.hidden=i>0&&c.dataset.group!==groups[i]));
+</script>
 </body>
 </html>
-
-

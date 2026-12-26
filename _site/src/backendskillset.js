@@ -12,8 +12,8 @@ const backenddata = {
     'VBA'
   ],
   datasets: [{
-    label: 'Backend Skills',
-    data: [70,50,45,20,60,30,30,40],
+    label: 'Backend',
+    data: [70,50,55,20,60,30,30,40],
     fill: true,
     backgroundColor: 'rgba(80, 200, 0, 0.2)',
     borderColor: 'rgb(0, 200, 200)',

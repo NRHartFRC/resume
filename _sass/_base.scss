@@ -262,3 +262,47 @@ a.theme-btn-on-bg,
 
 
 }
+
+// added for overriding color schema for headings and captions
+:root {
+    --theme-color-primary: #{$theme-color-primary};
+}
+
+/* Carousel compatibility fixes */
+
+#carouselExampleCaptions .carousel-control-prev,
+#carouselExampleCaptions .carousel-control-next {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+#carouselExampleCaptions .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#carouselExampleCaptions a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#carouselExampleCaptions .carousel-indicators button {
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #b8b8b8;
+    opacity: 1;
+}
+
+#carouselExampleCaptions .carousel-indicators button.active {
+    background: #{$theme-color-primary};
+}

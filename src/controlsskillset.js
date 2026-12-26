@@ -11,7 +11,7 @@ const controlsdata = {
     'PS Words'
   ],
   datasets: [{
-    label: 'Controls Skills',
+    label: 'Controls',
     data: [80,90,90,80,55,90,80],
     fill: true,
     backgroundColor: 'rgba(255, 255, 132, 0.2)',

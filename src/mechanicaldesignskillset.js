@@ -1,6 +1,6 @@
 // import Chart from 'chart.js/auto';
 
-const designdata = {
+const mechanicaldesigndata = {
   labels: [
     'SolidWorks',
     'AutoDesk Inventor',
@@ -9,11 +9,13 @@ const designdata = {
     'eDrawings',
     'Adobe Acrobat',
     'OnShape',
-    'Fusion 360'
+    'Fusion 360',
+    'PTC Creo Parametric',
+    'PTC Creo Simuluate'
   ],
   datasets: [{
-    label: 'Design Skills',
-    data: [98,75,75,65,90,95,80,60],
+    label: 'Mechanical Design',
+    data: [98,75,75,65,90,95,70,60,85,80],
     fill: true,
     backgroundColor: 'rgba(50, 99, 50, 0.2)',
     borderColor: 'rgb(20, 0, 130)',
@@ -24,9 +26,9 @@ const designdata = {
   }]
 };
 
-const designconfig = {
+const mechanicaldesignconfig = {
   type: 'radar',
-  data: designdata,
+  data: mechanicaldesigndata,
   options: {
     responsive: true,
     maintainAspectRatio: false,
@@ -60,6 +62,6 @@ const designconfig = {
 };
 
 new Chart(
-  document.getElementById('designskillset'),
-  designconfig
+  document.getElementById('mechanicaldesignskillset'),
+  mechanicaldesignconfig
 );

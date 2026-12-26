@@ -26,7 +26,7 @@ function updateAge() {
   const ageElement = document.getElementById('age'); // Replace 'age' with the ID of the HTML element where you want to display the age
 
   if (ageElement) {
-    ageElement.textContent = `${age.toFixed(7)}`;
+    ageElement.textContent = `${age.toFixed(3)}`;
   }
 }
 

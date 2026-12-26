@@ -5,7 +5,7 @@
 # SEO plugin
 title: N. Rombach
 author: Nicholas Rombach
-tagline: Design Engineer # Short description for jekyll-seo-tag
+tagline: Mechatronics Engineer # Short description for jekyll-seo-tag
 description: Resume for a design engineer, tooling engineer, controls engineer, automation engineer, specializing in solidworks and PLC programming # Longer description for jekyll-seo-tag
 
 url: "https://nrhartfrc.github.io" # sub a landing page
@@ -28,7 +28,7 @@ google_site_verification: d7fhemCkj1XcDCdssxNqG6LHnTwJF74PAMUv2ccTmIg # google v
 # End SEO
 
 # Style will be applied only after restarting the build or serve.
-theme_skin: turquoise # gray blue turquoise green berry red
+theme_skin: gray # gray blue turquoise green berry red
 
 plugins:
   - jekyll-sitemap

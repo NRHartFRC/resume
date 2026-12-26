@@ -1,0 +1,92 @@
+{% assign groups = site.data.data.skills %}
+{% if groups and groups.size > 0 %}
+<style>
+  .resume-radars [hidden] { display:none!important }
+  .resume-radars .radar-card { margin-bottom:1.25rem; min-width:0; break-inside:avoid }
+  :where(.resume-radars .project-item) { background:#f2f2f2; border:1px solid #ddd; padding:20px; border-radius:30px }
+  .resume-radars .radar-title { margin:0 0 .75rem; font-size:1.22rem; font-weight:700 }
+  .resume-radars .radar-body { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; align-items:center }
+  .resume-radars .radar-plot { position:relative; width:100%; max-width:460px; aspect-ratio:1; margin:auto }
+  .resume-radars dl { margin:0; text-align:left }
+  .resume-radars dt { font-size:.93rem; margin-bottom:.18rem }
+  .resume-radars dd { font-size:.91rem; line-height:1.55; margin-bottom:.85rem; overflow-wrap:anywhere }
+  .resume-radars dd:last-child { margin-bottom:0 }
+  .resume-radars .radar-note { font-size:.92rem; margin-bottom:1.2rem }
+  @media (min-width:900px) {
+    .resume-radars .radar-body.has-chart { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) }
+  }
+  @media (max-width:576px) { .resume-radars .radar-card { padding:15px } }
+  .resume-radars .radar-body:not(.has-chart) dl { display:grid; gap:.25rem 1rem; grid-template-columns:minmax(0,1fr) }
+  .resume-radars .radar-body:not(.has-chart) dt { margin-bottom:0 }
+  @media (min-width:700px) {
+    .resume-radars .radar-body:not(.has-chart) dl { grid-template-columns: minmax(10rem,24%) minmax(0,1fr) }
+  }
+  @media print {
+    .resume-radars .radar-plot,.resume-radars .radar-note { display:none }
+    .resume-radars .radar-body.has-chart { display:block }
+    .resume-radars .radar-card { box-shadow:none }
+  }
+</style>
+<section class="resume-section resume-radars mb-5">
+  <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">
+    {{ site.data.labels.competencies | default: "Competencies" | escape }}
+  </h2>
+  <!-- <p class="radar-note" hidden>Self-rated proficiency on a 0–100 scale.</p> -->
+  {% for group in groups %}
+    <article class="radar-card project-item">
+      <h3 class="radar-title project-title">{{ group.category | escape }}</h3>
+      <div class="radar-body">
+        {% if group.tools.size >= 3 %}
+          <div class="radar-plot" hidden>
+            <canvas aria-hidden="true" data-color="{{ group.radar_color | escape }}"
+                    data-tools="{{ group.tools | jsonify | escape }}"></canvas>
+          </div>
+        {% endif %}
+        <dl>
+          {% for topic in group.related %}
+            <dt>{{ topic.label | escape }}</dt>
+            <dd>{{ topic.items | join: ' · ' | escape }}</dd>
+          {% endfor %}
+        </dl>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<script defer src="{{ '/src/competencies.js' | relative_url }}"></script>
+{% endif %}
+
+{% if site.data.data.university_projects %}
+<section class="resume-section university-projects mb-5">
+  <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">Grand Valley State University Projects</h2>
+  {% for project in site.data.data.university_projects %}
+    <article class="mb-4" style="break-inside: avoid">
+      <h3 class="project-title">{{ project.title | escape }}</h3>
+      <p>{{ project.detail | escape }}</p>
+    </article>
+    {% if project.title == "Trans-Matic Heavy Lift Assist" %}
+    <div class="img-thumbnail-centered">
+      <div class="row align-items-center">
+  
+          <!-- First Image -->
+          <div class="col-12 col-md-6">
+              <img class="img-fluid d-block mx-auto"
+                  style="border-radius: 25px; padding-top: 0px; padding-bottom: 10px;"
+                  src="{{ site.baseurl }}/assets/images/heavyliftassist.jpg"
+                  alt="Heavy Lift Assist - First View">
+          </div>
+  
+          <!-- Second Image -->
+          <div class="col-12 col-md-6">
+              <img class="img-fluid d-block mx-auto"
+                  style="border-radius: 25px; padding-top: 5px; padding-bottom: 10px;"
+                  src="{{ site.baseurl }}/assets/images/heavyliftassist2.jpg"
+                  alt="Heavy Lift Assist - Second View">
+          </div>
+  
+      </div>
+  </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endif %}

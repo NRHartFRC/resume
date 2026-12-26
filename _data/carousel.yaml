@@ -1,0 +1,110 @@
+- title: Assembly, Part Marking & Automated Inspection Station
+  image: assemblystation.png
+  alt: Production assembly and automated quality inspection station
+  description: >-
+    Indexed assembly station integrating rivet nut installation,
+    part marking, automated quality inspection, and segregation
+    of nonconforming assemblies.
+  enabled: true
+
+- title: Fourth-Axis Machining Fixture
+  image: f5272.png
+  alt: Fourth-axis machining fixture with aluminum bumper beam
+  description: >-
+    Production workholding fixture for CNC machining of an
+    extruded and roll-bent aluminum bumper beam.
+  enabled: true
+
+- title: Production Drilling Fixture
+  image: drilltable.png
+  alt: Automotive production drilling fixture
+  description: >-
+    Dedicated drilling fixture for producing a 10 mm
+    reference hole used in downstream manufacturing operations.
+  enabled: true
+
+- title: Automated Saw & Deburr Machine
+  image: f5341.png
+  alt: CAD model of automated saw and deburring equipment
+  description: >-
+    Automated cutting, deburring, chip removal, and component
+    staging for robotic material handling.
+  enabled: false
+
+- title: Saw & Deburr Machine | Mechanical Assembly
+  image: sawandbrush.jpg
+  alt: Circular saw and pneumatically balanced deburring brush
+  description: >-
+    Circular saw and pneumatically balanced deburring brush
+    for preparing miter-cut components for downstream CNC
+    machining in a robotic manufacturing cell.
+  enabled: false
+
+- title: Semi-Automated Part Marking | CAD
+  image: f5222.png
+  alt: CAD model of a production dot-peen marking machine
+  description: >-
+    Production dot-peen marking equipment accommodating
+    six automotive assemblies.
+  enabled: false
+
+- title: Semi-Automated Part Marking | Pneumatic Integration
+  image: f5222-irl.jpg
+  alt: Pneumatic integration of a dot-peen marking machine
+  description: >-
+    Semi-automated dot-peen marking equipment for batch
+    processing of six automotive assemblies.
+  enabled: false
+
+- title: Assembly, Crimping & Part Marking | CAD
+  image: f5263.png
+  alt: CAD model of a semi-automated assembly and crimping machine
+  description: >-
+    Integrated assembly machine incorporating component
+    insertion, vision-based error proofing, hydraulic
+    crimping, and dot-peen marking.
+  enabled: true
+
+- title: Assembly, Crimping & Part Marking | Production
+  image: crimpmachine2.jpg
+  alt: Production assembly machine with pneumatic and hydraulic tooling
+  description: >-
+    Production equipment integrating machine vision,
+    pneumatic component insertion, hydraulic crimping,
+    and automated part identification.
+  enabled: true
+
+- title: Heavy Lift Assist
+  image: heavyliftassist.jpg
+  alt: Heavy lifting equipment for progressive stamping dies
+  description: >-
+    Die-handling safety mechanism for progressive metal
+    stamping applications incorporating a three-wire
+    safety circuit.
+  enabled: false
+
+- title: Compound-Angle Saw Fixture
+  image: f5407.png
+  alt: Elu saw fixture for compound-angle cutting
+  description: >-
+    Dedicated workholding fixture for producing mirrored
+    compound-angle cuts on aluminum extrusions.
+  enabled: true
+
+- title: Mechanical Notching and Drilling Machine
+  image: f5384withpart.png
+  alt: Fully-automated pneumatic and electric work center
+  description: >-
+    Automotive production equipment combining robot-loading,
+    pneumatic part stamping, and electric drilling for 
+    sunroof track in fully-automated workcenter.
+  enabled: true
+
+- title: Semi-Automated Dimple Press
+  image: f5238.png
+  alt: Semi-automated pneumatic and hydraulic assembly press
+  description: >-
+    Assembly equipment combining pneumatic component
+    insertion at opposing ends with hydraulic crimping
+    for mechanical retention.
+  enabled: false

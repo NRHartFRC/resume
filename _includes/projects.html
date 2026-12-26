@@ -1,3 +1,4 @@
+
 <style>
 /* Style for the projects section */
 .projects-section {
@@ -24,7 +25,7 @@
     font-size: 20px;
     font-weight: bold;
     margin-bottom: 10px;
-    color: #328998;
+    color: var(--theme-color-primary);
 }
 
 .project-tagline {
@@ -36,7 +37,7 @@
     display: inline-block;
     /* width: 100%; */
     padding: 10px 20px;
-    background-color: #328998;
+    background-color: var(--theme-color-primary);
     color: #fff; /* White text color */
     text-align: center;
     text-decoration: none;
@@ -48,29 +49,86 @@
 }
 
 .project-link:hover {
-    background-color:#328998; /* Lighter background color on hover */
+    background-color: var(--theme-color-primary); /* Lighter background color on hover */
     text-decoration: none;
 }
-
 </style>
 
 {% assign projects = site.data.data.projects %}
 {% if projects %}
     <section class="resume-section summary-section mb-5" style="margin-bottom: 20px !important;">
-        <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">{{ projects.title }}</h2>
+        <h2 class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3">{{ site.data.labels.projects}}</h2>
         <div class="resume-section-content">
-            <p class="mb-0">{{ projects.intro }}</p>
+            <p class="mb-0" style="text-align: justify;">{{ projects.intro }}</p>
         </div>
     </section>
     <div class="projects-list">
         {% for assignment in projects.assignments %}
         <div class="project-item">
+            <!-- <h3 class="project-title">{{ assignment.title }}</h3>
+            <p class="project-tagline">{{ assignment.tagline }}</p>
+            <a class="project-link" href="{{ assignment.link }}">View</a> -->
             <h3 class="project-title">{{ assignment.title }}</h3>
             <p class="project-tagline">{{ assignment.tagline }}</p>
             <a class="project-link" href="{{ assignment.link }}">View</a>
             {% if assignment.title == "Automotive Design Engineering" %}
                 {% include carousel.html %}
             {% endif %}
+
+            {% if assignment.title == "Mechatronics" %}
+            <div class="img-thumbnail-centered">
+                <img class="img-fluid d-block mx-auto"
+                    style="border-radius: 25px; padding-top: 5px;"
+                    src="{{ site.baseurl }}/assets/images/EUT_DUT.png"
+                    alt="EUT">
+            </div>
+            {% endif %}
+
+            {% if assignment.title == "Oceana Robotics" %}
+            <div class="img-thumbnail-centered">
+                <img class="img-fluid d-block mx-auto"
+                    style="border-radius: 2px; padding-top: 5px;"
+                    src="{{ site.baseurl }}/assets/images/OCRobot.png"
+                    alt="OCRobot">
+            </div>
+            {% endif %}
+
+            {% if assignment.title == "Local Farm Workflow" %}
+            <div class="img-thumbnail-centered">
+                <img class="img-fluid d-block mx-auto"
+                    style="border-radius: 2px; padding-top: 5px;"
+                    src="{{ site.baseurl }}/assets/images/farmworkflow.png"
+                    alt="Local Farm Workflow Mapping">
+            </div>
+            {% endif %}
+
+            {% if assignment.title == "Cryptocurrency Arbitrage Trading Bot" %}
+            <div class="img-thumbnail-centered">
+                <img class="img-fluid d-block mx-auto"
+                    style="max-width: 30%; padding-top: 5px;"
+                    src="{{ site.baseurl }}/assets/images/arbitragealgorithm.png"
+                    alt="Cryptocurrency Arbitrage Trading Algorithm">
+            </div>
+            {% endif %}
+
+            {% if assignment.title == "Private Cryptocurrency Exchange Platform" %}
+            <div class="img-thumbnail-centered">
+                <img class="img-fluid d-block mx-auto"
+                    style="padding-top: 10px; padding-top: 5px;"
+                    src="{{ site.baseurl }}/assets/images/tokenexchange.png"
+                    alt="Web3TokenExchange">
+            </div>
+            {% endif %}
+
+            {% if assignment.title == "Personal Website" %}
+            <div class="img-thumbnail-centered">
+                <img class="img-fluid d-block mx-auto"
+                    style="width: 30%; max-width: 30%; height: auto; padding-top: 5px;"
+                    src="{{ site.baseurl }}/assets/images/nrlogomod.svg"
+                    alt="Personal Website Logo">
+            </div>
+            {% endif %}
+            
         </div>
         {% endfor %}
     </div>

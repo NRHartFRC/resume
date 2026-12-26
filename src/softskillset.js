@@ -14,7 +14,7 @@ const softdata = {
     'Listening',
   ],
   datasets: [{
-    label: 'Soft Skills',
+    label: 'Professional',
     data: [95,90,90,85,90,100,90,85,95,90],
     fill: true,
     backgroundColor: 'rgba(130, 0, 130, 0.2)',

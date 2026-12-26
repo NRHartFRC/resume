@@ -9,7 +9,7 @@ const frontenddata = {
     'React',
   ],
   datasets: [{
-    label: 'Frontend Skills',
+    label: 'Frontend',
     data: [70,10,25,10,25],
     fill: true,
     backgroundColor: 'rgba(255, 180, 20, 0.2)',

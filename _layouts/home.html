@@ -60,9 +60,25 @@
                 <img src="{{ site.baseurl }}/assets/images/FIRST.png" style="max-width: 100px; margin-bottom: 25px;" alt="FIRST">
                 <img src="{{ site.baseurl }}/assets/images/HHSPirates.png" style="max-width: 60px; margin-bottom: 25px;" alt="HHS"><br>
               </div>
-              <div class="image-container"> <!-- styled in _image.scss -->
-                <img src="{{ site.baseurl }}/assets/images/2223FRCCoA-NRMentor.png" class="image" alt="2223FRCMentor">
-              </div>
+
+              <div class="mx-auto my-3"
+              style="display: grid; width: 75%; padding: 6%;">
+          
+              <img class="img-fluid shadow rounded"
+                  style="grid-area: 1 / 1; width: 100%; transform: rotate(-3deg); z-index: 2;"
+                  src="{{ site.baseurl }}/assets/images/2223FRCCoA-NRMentor.png"
+                  alt="2223FRCMentor">
+          
+              <img class="img-fluid shadow rounded"
+                  style="grid-area: 1 / 1; width: 100%; transform: rotate(6deg); z-index: 1;"
+                  src="{{ site.baseurl }}/assets/images/2324FRCCoA-NRMentor.png"
+                  alt="2324FRCMentor">
+          
+              <img class="img-fluid shadow rounded"
+                  style="grid-area: 1 / 1; width: 100%; z-index: 3;"
+                  src="{{ site.baseurl }}/assets/images/2627FRCCoA-NRMentor.png"
+                  alt="2627FRCMentor">
+          </div>
           </div>
           <div class="col-lg-3">
               {% include skills.html %}
@@ -74,26 +90,9 @@
         </div>
 
         {% include projects.html %}
+
+        {% include competencies.html %}
         
-        <!--//row-->
-        <style>
-        div.canvas-container {
-          margin-bottom: 50px; /* Adjust the margin value as needed */
-        }
-        </style>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <div class="centered">
-          <div class="canvas-container"><canvas id="designskillset"></canvas></div><br/>
-          <div class="canvas-container"><canvas id="controlsskillset"></canvas></div><br/>
-          <div class="canvas-container"><canvas id="softskillset"></canvas></div><br/>
-          <div class="canvas-container"><canvas id="frontendskillset"></canvas></div><br/>
-          <div class="canvas-container"><canvas id="backendskillset"></canvas></div><br/>
-          <script type="module" src="{{ site.baseurl }}/src/designskillset.js"></script>
-          <script type="module" src="{{ site.baseurl }}/src/controlsskillset.js"></script>
-          <script type="module" src="{{ site.baseurl }}/src/softskillset.js"></script>
-          <script type="module" src="{{ site.baseurl }}/src/frontendskillset.js"></script>
-          <script type="module" src="{{ site.baseurl }}/src/backendskillset.js"></script>
-        </div>
       </div>
     </div>
   </article>
