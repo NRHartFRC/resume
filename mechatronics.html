@@ -1,197 +1,281 @@
 ---
 layout: null
-title: Portfolio
+title: Mechatronics
 ---
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mechatronics Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #5c5c5c;
-            padding: 20px;
-        }
+<meta charset="utf-8">
+<link rel="icon" type="image/x-icon" href="{{ '/assets/mechatronics-media/favicon.ico' | relative_url }}">
+<link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/mechatronics-media/favicon.png' | relative_url }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechatronics &amp; Systems Engineering | Nicholas Rombach</title>
+<meta name="description" content="Nicholas Rombach’s work in systems engineering, mechanical design, embedded controls, prototyping and validation.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102340;--blue:#1455be;--line:#cfdbed;--muted:#405573;--paper:#f7f9fd;--code:ui-monospace,'SFMono-Regular',Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ec9632;outline-offset:4px}
+.wrap{width:min(1120px,91%);margin:auto}
+header,footer,.section-head,.meta,.brand,nav{display:flex;align-items:center;gap:20px}
+header,footer,.section-head,.meta{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--line)}
+header a,footer a,.textlink{font-weight:600;font-size:.9rem;text-decoration:none}
+.brand{gap:10px;color:inherit;letter-spacing:-.02em;font-size:1.05rem}
+nav{gap:26px}
+nav a:hover,.textlink:hover,footer a:hover{text-decoration:underline}
+nav a:not(:last-child){color:var(--muted)}
+.intro{padding:clamp(34px,5vw,65px) 0 35px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.04em}
+h1{font-size:clamp(2.35rem,7.3vw,5.8rem);letter-spacing:-.066em;font-weight:650}
+.intro p{font-size:clamp(1rem,1.7vw,1.28rem);margin-top:14px;color:var(--muted);max-width:710px}
+.meta,.eyebrow{font:600 .73rem/1.5 var(--code);letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+.feature{display:grid;grid-template-columns:1fr 1.12fr;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.case{padding:clamp(22px,3vw,38px)}
+h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+.case h2,.mentor h2{margin:12px 0 17px}
+.case p,.mentor p,.build p,.study p{color:var(--muted)}
+.case p{line-height:1.52}
+.case dl{margin:24px 0 0}
+.case dl div{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:13px 0;border-top:1px solid #e2e9e9;font-size:.935rem}
+dt{font-weight:650}
+dd{color:var(--muted)}
 
-        h1 {
-            font-size: 56px;
-            color: #f8f8f8;
-            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.862);
-            font-family: 'Arial', sans-serif; /* Change the font family to your desired font */
-            font-weight: bold; /* Make the text bold */
-            text-transform: uppercase; /* Convert text to uppercase */
-            text-align: center;
-            animation: pulse 3s infinite;
-        }
+summary{cursor:pointer;font-weight:600}
+.lab,.fieldwork,.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.lab,.fieldwork{margin:0 0 42px}
+.lab h2,.fieldwork h2{margin:10px 0 15px}
+.lab p,.fieldwork p,.notes{color:var(--muted);margin:10px 0}
+.pair{gap:12px;align-items:start;grid-template-columns:4fr 3fr}
+.pair img,.pair video,.notes img{width:100%;display:block;border-radius:10px}
+.pair video{background:#102e36;aspect-ratio:476/852}
+.lab .pair img{aspect-ratio:3/4}
+.notes{background:#edf4f3;padding:clamp(16px,2.7vw,32px);margin:0;font-size:.93rem}
+.notes h3{font-size:1.5rem;margin:8px 0 12px;color:var(--ink)}
+.notes img{margin:14px 0}
+.notes details{margin:12px 0}
+.notes details p{margin:8px 0}
+.fieldwork{border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
+.fieldwork .pair{grid-template-columns:1fr 1fr}
+.fieldwork .pair img{aspect-ratio:3/4;object-fit:contain;background:#e3ebec}
+.team{max-width:480px;margin:16px auto 0}
+dialog{border:0;border-radius:10px;padding:10px;max-width:96vw}
+dialog::backdrop{background:#102e36dd}
+dialog img{display:block;width:min(1000px,90vw);object-fit:contain;max-width:90vw;max-height:80vh}
+button{font:inherit;cursor:pointer;background:white;color:var(--blue);border:0;padding:6px 10px}
+@media(max-width:850px){.lab,.fieldwork{grid-template-columns:1fr}}
+.mentor{display:grid;grid-template-columns:1fr 1.2fr;gap:6%;align-items:center;padding:36px 0 20px}
+.mentor h2{font-size:1.7rem}
+.mentor .school{color:var(--blue);font-size:.9rem;font-weight:600}
+.mentor p+p{margin-top:9px}
+.section-head{border-top:1px solid #a8bfc2;padding:28px 0 23px;margin-top:38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.build{min-width:0}
+.photo{display:block;position:relative;border-radius:12px;overflow:hidden;background:#e3ebec}
+.photo img{display:block;width:100%;aspect-ratio:1.52;object-fit:cover}
+.photo span{position:absolute;right:12px;bottom:12px;background:#102e36e8;color:white;border-radius:7px;padding:5px 12px;font-size:.81rem}
+figcaption{font-size:.85rem;color:var(--muted);margin:8px 0}
+.thumbs,.refs{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0}
+.thumbs a,.refs a{font-size:.85rem;font-weight:600}
+.thumbs a{border-radius:6px;text-decoration:none;padding:7px 10px;background:#e5eefc}
+.thumbs a[aria-current=true]{color:white;background:var(--blue)}
+.refs{margin:12px 0 0}
 
-        @keyframes pulse {
-        0% {
-            transform: scale(0.7);
-        }
-        50% {
-            transform: scale(1);
-        }
-        100% {
-            transform: scale(0.7);
-        }
-        }
+.build h3{font-size:1.55rem;margin:19px 0 10px}
+.build .textlink{display:inline-block;margin-top:13px}
+.study{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:30% 1fr;gap:4%}
+.study h3{font-size:1.17rem;line-height:1.4;letter-spacing:-.02em}
+.study:last-child{padding-bottom:0}
+footer{margin:60px 0 0;padding:26px 0 38px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:850px){
+.feature,.mentor,.study{grid-template-columns:1fr;gap:0}
+.mentor p:first-child{margin-top:13px}
+.study p{margin-top:7px}
+.grid{gap:22px}
+}
+@media(max-width:670px){
+nav a:not(:last-child){display:none}
+.grid{grid-template-columns:1fr;gap:38px}
+header{height:66px}.brand{font-size:.93rem}
+.section-head{margin-top:25px}
+.case dl div{grid-template-columns:1fr;gap:3px}
+.meta{font-size:.68rem;gap:5px}
+.section-head .eyebrow{display:none}
+footer{flex-wrap:wrap}
+}
+@media print{nav,.thumbs,.refs,.photo span{display:none}.study,.build,figure{break-inside:avoid}}
 
-        .portfolio-items {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
+.feature{display:block;border-radius:14px}
+.case{display:grid;grid-template-columns:1fr 1.18fr;gap:6%;align-items:center}
+.case dl{margin:0}
+.notes{padding-top:24px;background:#edf3fd}
+.notes h3{color:var(--ink);font-size:1.7rem}
+.compare,.teamshots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare img{margin:0;border-radius:6px}
+.compare{margin:18px 0 10px}
+.notes p{max-width:940px}
+.teamshots img,video,.fpga img,.bench img{width:100%;display:block;border-radius:10px}
+.teamshots img{aspect-ratio:1.5;object-fit:cover}
+.motion{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:30px;margin:22px 0 34px}
+.motion p,.fpga p{color:var(--muted);margin:12px 0}
+.motion h3,.fpga h3{font-size:1.65rem}
+.lab{border-top:1px solid var(--line);padding-top:28px;grid-template-columns:1fr 1.2fr;gap:4%}
+.fpga{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:5%;padding:24px;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:26px}
+.marks{display:flex;align-items:center;gap:10px;font-weight:bold}
+.marks img{height:35px;width:auto;border-radius:0}
+.marks img:last-child{height:21px;margin-left:18px}
+.truck .photo img{object-fit:contain;aspect-ratio:1.38;background:#edf2fa}
+.truck .thumbs{gap:6px}
+.truck .thumbs a{font-size:13px;padding:7px 9px}
+.truck .photo span{background:#102340}
+.zoom{cursor:zoom-in}
+@media(max-width:850px){.case,.motion,.fpga,.lab{grid-template-columns:1fr;gap:16px}.fpga figure{max-width:390px;margin:auto}.motion{gap:8px}.lab{margin-bottom:0}}
+@media(max-width:670px){.compare{grid-template-columns:1fr}.teamshots{gap:7px}.teamshots figcaption{font-size:.76rem}.fpga{padding:15px}.marks img:last-child{height:17px}.intro h1{font-size:clamp(2.25rem,10vw,4rem)}}
 
-        .portfolio-item {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 25px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-            max-width: 100%; /* Limit the maximum width of the item */
-            transform: scale(0.75);
-        }
-
-        .portfolio-item:hover {
-            transform: scale(0.8);
-            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .portfolio-image {
-            width: 100%; /* Make sure the image takes up the full width of the item */
-            height: auto;
-            transition: filter 0.5s;
-        }
-
-        .portfolio-item:hover .portfolio-image {
-            filter: grayscale(50%);
-        }
-
-        .portfolio-title {
-            font-size: 18px;
-            text-align: center;
-            font-weight: bold;
-            margin: 10px 0;
-            padding: 10px;
-        }
-
-        .portfolio-item:hover .portfolio-title {
-            transform: scale(1.05);
-            color: black;
-        }
-
-        .return-button {
-            display: block;
-            padding: 10px 20px;
-            background-color: #007bff; /* Button background color */
-            color: #fff; /* Button text color */
-            text-decoration: none; /* Remove underline on the link */
-            border-radius: 25px; /* Add rounded corners */
-            font-weight: bold; /* Make text bold */
-            justify-content: center;
-            text-align: center;
-            transition: background-color 0.3s ease; /* Add a hover effect */
-        }
-
-        .return-button:hover {
-            background-color: #0056b3; /* Change background color on hover */
-        }
-    </style>
-
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="favicon.ico">
-
-
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+.motion video{background:#08142b;aspect-ratio:16/9}
+.bench{width:min(100%,300px);margin:auto}.bench img{height:auto}.lab{grid-template-columns:1.45fr 1fr;gap:25px}
+@media(max-width:760px){.lab{grid-template-columns:1fr;gap:10px}}
+.case p+p{margin-top:14px}.notes details p{margin:0 0 10px;padding:0}.notes .compare figcaption{margin-bottom:0}
+.intro h1{font-size:clamp(2.05rem,5.05vw,3.85rem);line-height:1.08;letter-spacing:-.052em;text-wrap:balance}
+.intro h1 span{color:#20519b}.intro p{max-width:850px;text-wrap:pretty}
+.case{display:block}.case h2{font-size:clamp(1.55rem,3.05vw,2.04rem);margin:9px 0 12px}
+.case p{max-width:880px}.case dl{margin:25px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 25px}
+.case dl div{display:block;padding:14px 0 0;border-top:1px solid #ccd9ec;line-height:1.47}
+.case dt{font-size:1rem;color:#154989;margin-bottom:5px}
+@media(max-width:940px){.case dl{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.case dl{grid-template-columns:1fr;gap:13px}.case dl div{padding-top:11px}.intro h1{font-size:clamp(1.85rem,8.8vw,2.9rem)}}
+</style>
 </head>
-<body>
-    <h1>My Mechatronics Portfolio</h1>
-    <div class="portfolio-items"></div>
-
-        <!-- Custom Safety Circuit -->
-        <a data-fancybox="portfolio" href="/resume/assets/images/Circuit/customsafetycircuit.jpg" data-caption="Three-Wire Safety Circuit">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/assets/images/Circuit/customsafetycircuit.jpg">
-                <div class="portfolio-title">Three-Wire Safety Circuit</div>
-            </div>
-        </a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/Circuit/3wirediagram.png" data-caption="Three wire safety circuit schematic" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/Circuit/flowdiagram.png" data-caption="Safety circuit flow diagram" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/Circuit/powersupply.jpg" data-caption="Retrofit control circuit into existing 24Vdc power supply" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/Circuit/switchinternals.jpg" data-caption="Momentary START and E-STOP push button wiring" style="display: none;"></a>
-        <!-- <a data-fancybox="portfolio" href="https://youtube.com/shorts/Dxux9fnwe64?si=uCNxs5GCVuxgMiuS" data-caption="Safety Control Circuit Demonstration" style="display: none;"></a> -->
-        <a data-fancybox="portfolio" href="/resume/assets/images/Circuit/safetycircuit.jpg" data-caption="Safety circuit for PLC/PAC" style="display: none;"></a>
-
-        <!-- 4700 DT466E -->
-        <a data-fancybox="portfolio" href="/resume/assets/images/4700/4700.jpg" data-caption="2000 International 4700 DT466E">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/assets/images/4700/4700.jpg" alt="4700">
-                <div class="portfolio-title">International Dump Bed & Scissor Lift</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/assets/images/4700/4700cluster.jpg" data-caption="Cluster guage circuit isolation" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/4700/4700remote.jpg" data-caption="Remote control wiring for hydraulic truck bed" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/4700/4700stabilizer.jpg" data-caption="Troubleshoot electric/hydraulic pump for stabilizing cylinders" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/4700/4700valvepack.jpg" data-caption="Troubleshoot solenoid valve pack" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/4700/4700alarm.jpg" data-caption="Install new back-up alarm" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/4700/pressureswitch.jpg" data-caption="Troubleshoot and repair analog pressure switch attached to PTO gearbox" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/4700/4700cylinders.jpg" data-caption="Bleed telescopic hydraulic cylinders to mitigate air-lock" style="display: none;"></a>
-
-        <!-- JD 310SG Loader Backhoe-->
-        <a data-fancybox="portfolio" href="/resume/assets/images/310SG/310SG.jpg" data-caption="2006 John Deere 310SG Backhoe Loader">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/assets/images/310SG/310.jpg" alt="310SG">
-                <div class="portfolio-title">John Deere Backhoe & Loader</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/assets/images/310SG/fuelliftpump.jpg" data-caption="Troubleshoot, repair, and replace fuel lift pump pressure loss problem" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/310SG/clusterrelay.jpg" data-caption="Troubleshoot and replace relay/solenoid for cab electronics" style="display: none;"></a>
-
-        <!-- Outboard Engine -->
-        <a data-fancybox="portfolio" href="/resume/assets/images/OutboardEngine/smallengine1.jpg" data-caption="Outboard Engine Ignition Coil Testing">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/assets/images/OutboardEngine/smallengine2.jpg" alt="Outboard Engine Stator Coil Testing">
-                <div class="portfolio-title">25 HP 400cc Outboard Mercury 2-Stroke Engine</div>
-            </div>
-        </a><a data-fancybox="portfolio" href="/resume/assets/images/OutboardEngine/enginewiring.jpg" data-caption="Troubleshoot engine ignition wiring" style="display: none;"></a>
-        <a data-fancybox="portfolio" href="/resume/assets/images/OutboardEngine/enginestator.jpg" data-caption="Test engine ignition assembly" style="display: none;"></a>
-
-        <!-- Self Balancing Robot -->
-        <a data-fancybox="portfolio" href="/resume/assets/images/SBR/sbr.jpg" data-caption="Self Balancing Robot using PID Tuning with MPU6050 Gyro">
-            <div class="portfolio-item">
-                <img class="portfolio-image" src="/resume/assets/images/SBR/sbr.jpg" alt="Self Balancing Robot using PID Tuning">
-                <div class="portfolio-title">Self Balancing Robot with PID Closed Loop Control</div>
-            </div>
-            <a data-fancybox="portfolio" href="/resume/assets/images/SBR/mpu6050.jpg" data-caption="Setting up gyroscope testing apparatus" style="display: none;"></a>
-            <a data-fancybox="portfolio" href="/resume/assets/images/SBR/gyrotesting.jpg" data-caption="Testing the MPU6050 gryoscope sensor" style="display: none;"></a>
-            <a data-fancybox="portfolio" href="/resume/assets/images/SBR/pottuning.jpg" data-caption="Tuning the PID controller using 3X potentiometers" style="display: none;"></a>
-            <a data-fancybox="portfolio" href="https://www.youtube.com/watch?v=Lh5NH_-oVvA" data-caption="Self balancing robot demonstrating a semi-tuned PID controller" style="display: none;"></a>
-        </a>
-    
-    <a href="https://nrhartfrc.github.io/resume/" class="return-button">← Return to Resume</a>
-
-    <script>
-        $(document).ready(function () {
-            $('[data-fancybox="portfolio"]').fancybox({
-                buttons: [
-                    "zoom",
-                    "slideShow",
-                    "fullScreen",
-                    "download",
-                    "thumbs",
-                    "close"
-                ],
-                loop: true
-            });
-        });
-    </script>
-</body>
-</html>
-
-
+<body id="top">
+<div class="wrap">
+<header>
+<a class="brand" href="{{ '/' | relative_url }}"><img width="34" height="34" alt="" src="{{ '/assets/mechatronics-media/nr.svg' | relative_url }}">Nicholas Rombach</a>
+<nav aria-label="Portfolio"><a href="#work">Experience</a><a href="#team">Robotics</a><a href="#projects">University</a><a href="{{ '/' | relative_url }}">Résumé</a></nav>
+</header>
+<main>
+<div class="intro">
+<h1>Mechatronics <span>&amp; Systems Engineering</span></h1>
+<p>I translate customer needs into engineering requirements, then design, prototype and test the mechanisms, electronics and embedded software that make a system work.</p>
+</div>
+<section class="feature" id="work" aria-labelledby="motor">
+<div class="case">
+<div class="eyebrow">Engineering experience</div>
+<h2 id="motor">From requirements to field commissioning</h2>
+<p>I took technical ownership of electromechanical systems across design, integration and validation. I analyzed an existing embedded C codebase, integrated new hardware and extended the firmware with new features.</p>
+<dl>
+<div><dt>Requirements</dt><dd>Used a House of Quality (HoQ) to connect customer priorities with measurable engineering requirements.</dd></div>
+<div><dt>Electronics</dt><dd>Led systems design using WCCA, applicable ISO and SAE standards to guide electronic interfaces, developed custom sensor specifications and assemblies, along with verification criteria.</dd></div>
+<div><dt>Mechanical design</dt><dd>Developed and prototyped mechanisms. Checked design assumptions with theoretical calculations, CAD simulations and finite element analysis (FEA).</dd></div>
+<div><dt>CAE Analysis</dt><dd>Combined LTspice circuit simulation (MIL), hardware emulation and prototype testing to compare predicted behavior with bench results.</dd></div>
+<div><dt>Integration &amp; testing</dt><dd>Integrated hardware and firmware, supported EMC pre-compliance testing and commissioned equipment in the field.</dd></div>
+<div><dt>Standards</dt><dd>Contributed to SAE task forces and ISO working groups. Standards committees taught me how much engineering can hinge on a single “shall.”</dd></div>
+</dl></div>
+<aside class="notes">
+<div class="eyebrow">Illustrative stress case · Brushed DC motor</div>
+<h3>Motor startup and thermal response</h3>
+<p>Over five pulses at 30 Hz, peak current falls from 165 A to 125 A as the motor accelerates. Heat builds between pulses. The low-side junction peaks at <strong>157.8 °C</strong> during the fourth pulse, and the case reaches <strong>126.5 °C</strong> about 36 ms later.</p>
+<div class="compare">
+<figure><a class="zoom" href="{{ '/assets/mechatronics-media/current.png' | relative_url }}"><img src="{{ '/assets/mechatronics-media/current.png' | relative_url }}" alt="Five current peaks of 165, 154, 143, 134 and 125 amperes"></a><figcaption>Shaded bands mark the same 25 ms drive intervals on both plots.</figcaption></figure>
+<figure><a class="zoom" href="{{ '/assets/mechatronics-media/thermal.png' | relative_url }}"><img src="{{ '/assets/mechatronics-media/thermal.png' | relative_url }}" alt="Low-side and high-side junction and case temperatures rise at different rates, then decay toward 25 °C"></a><figcaption>LS and HS denote low and high side. Solid lines show junctions and dashed lines show cases.</figcaption></figure>
+</div>
+<details><summary>Thermal assumptions and illustrative FFT</summary>
+<div class="compare"><div>
+<p>The low-side switch conducts during each pulse. After turn-off, current briefly flows through the high-side freewheel diode. Each device has a separate three-stage thermal resistance and capacitance network driven by its simulated power loss.</p>
+<p>This example assumes a fixed 9 mΩ on-resistance and a 25 °C ambient temperature. The values were selected to illustrate a high-temperature transient. They do not establish operating limits for any device.</p>
+</div><figure><a class="zoom" href="{{ '/assets/mechatronics-media/spectrum.png' | relative_url }}"><img src="{{ '/assets/mechatronics-media/spectrum.png' | relative_url }}" alt="Simulated motor current spectrum with the 30 Hz repetition rate marked"></a><figcaption><strong>Illustrative FFT of simulated motor current.</strong> This is not a measured emissions spectrum or evidence of EMC compliance. The 500 ms record is sampled at 100 kHz with 2 Hz bin spacing. DC is omitted.</figcaption></figure></div>
+</details>
+</aside></section>
+<section class="mentor" id="team">
+<div><div class="eyebrow">Hart Public Schools · Since 2022</div>
+<h2>FIRST Robotics Competition<br>Team 6128</h2><div class="school">Lead robotics coach &amp; mentor</div></div>
+<div><p>I coach and <strong>mentor</strong> robotics students in mechanical design, electrical integration and software development. I previously used LabVIEW with Team 6128. I now use Java and WPILib to teach robot programming and feedback control.</p></div>
+</section>
+<div class="teamshots"><figure><a class="zoom" href="{{ '/assets/mechatronics-media/6128-26.webp' | relative_url }}"><img loading="lazy" src="{{ '/assets/mechatronics-media/6128-26.webp' | relative_url }}" alt="Team 6128 robot on the competition field in 2026"></a><figcaption>2026 · <a href="https://www.thebluealliance.com/team/6128/2026">The Blue Alliance</a></figcaption></figure><figure><a class="zoom" href="{{ '/assets/mechatronics-media/6128-24.webp' | relative_url }}"><img loading="lazy" src="{{ '/assets/mechatronics-media/6128-24.webp' | relative_url }}" alt="Team 6128 robot on the competition field in 2024"></a><figcaption>2024 · <a href="https://www.thebluealliance.com/team/6128/2024">The Blue Alliance</a></figcaption></figure></div>
+<article class="motion"><video controls playsinline preload="none" poster="{{ '/assets/mechatronics-media/swerve.jpg' | relative_url }}" src="{{ '/assets/mechatronics-media/swerve.mp4' | relative_url }}" aria-label="Duckbot rotates 90 degrees on the way to pickup and returns to its starting pose"></video>
+<div><div class="eyebrow">PathPlanner · Swerve drive</div><h3>Duckbot pickup and return</h3>
+<p>The green arrows show each wheel’s velocity as the chassis turns 90°. The fading trail marks recent positions. The left stick illustrates translation and the right stick illustrates rotation.</p>
+<p>The animation follows a smoothed version of Team 6128’s PathPlanner pickup and return paths. Timing and joystick positions are illustrative.</p>
+<a class="textlink" href="https://github.com/OceanaRobotics/Rebuilt2026/tree/main/src/main/deploy/pathplanner/paths">View the team’s paths ↗</a></div></article>
+<section class="lab" aria-labelledby="pid">
+<div><div class="eyebrow">Team 6128 · Java / WPILib</div>
+<h2 id="pid">Lead-screw position control</h2>
+<p>I programmed a roboRIO in Java to position a carriage along a lead screw. A REV SPARK MAX uses quadrature encoder feedback to drive the brushed DC motor toward the requested position.</p>
+<a class="textlink" href="https://github.com/NRHartFRC/Position-Closed-Loop-PID-Control">View code and setup on GitHub ↗</a>
+</div>
+<figure class="bench"><a class="zoom" href="{{ '/assets/mechatronics-media/bench.webp' | relative_url }}"><img loading="lazy" src="{{ '/assets/mechatronics-media/bench.webp' | relative_url }}" alt="Lead screw and carriage with motor and control wiring on Coach Werner’s test bench"></a><figcaption>Software bring up of Coach Werner’s test bench · PID lead-screw carriage</figcaption></figure></section>
+<section id="builds">
+<div class="section-head"><h2>Prototype builds</h2><span class="eyebrow">Original workshop photographs</span></div>
+<div class="grid">
+<!-- Photos -->
+<article class="build">
+<figure>
+<a class="photo zoom" href="{{ '/assets/mechatronics-media/sbr.webp' | relative_url }}" ><img loading="lazy" src="{{ '/assets/mechatronics-media/sbr.webp' | relative_url }}" alt="Two-wheel prototype with the controller and wiring exposed."><span>Open photo</span></a>
+<figcaption aria-live="polite">Two-wheel prototype with the controller and wiring exposed.</figcaption>
+<div class="thumbs" aria-label="Self-balancing robot photographs">
+<a href="{{ '/assets/mechatronics-media/sbr.webp' | relative_url }}" aria-current="true" data-caption="Two-wheel prototype with the controller and wiring exposed.">Prototype</a>
+<a href="{{ '/assets/mechatronics-media/mpu6050.webp' | relative_url }}" aria-current="false" data-caption="MPU6050 sensor mounted on the test fixture.">Sensor</a>
+<a href="{{ '/assets/mechatronics-media/pottuning.webp' | relative_url }}" aria-current="false" data-caption="Breadboard and potentiometers used for PID tuning.">PID tuning</a>
+</div></figure><h3>Self-balancing robot</h3><p>I built and programmed a two-wheel robot to explore closed-loop balance. I tested the MPU6050 sensor separately, then used three potentiometers to vary the proportional, integral and derivative gains while observing how the robot responded.</p>
+<a class="textlink" href="https://www.youtube.com/watch?v=Lh5NH_-oVvA">Watch the tuning trial</a>
+</article>
+<article class="build">
+<figure>
+<a class="photo zoom" href="{{ '/assets/mechatronics-media/customsafetycircuit.webp' | relative_url }}" ><img loading="lazy" src="{{ '/assets/mechatronics-media/customsafetycircuit.webp' | relative_url }}" alt="Push-button control box and power supply with covers removed."><span>Open photo</span></a>
+<figcaption aria-live="polite">Push-button control box and power supply with covers removed.</figcaption>
+<div class="thumbs" aria-label="Linear actuator controls photographs">
+<a href="{{ '/assets/mechatronics-media/customsafetycircuit.webp' | relative_url }}" aria-current="true" data-caption="Push-button control box and power supply with covers removed.">Assembly</a>
+<a href="{{ '/assets/mechatronics-media/switchinternals.webp' | relative_url }}" aria-current="false" data-caption="Internal wiring of the push-button assembly.">Wiring</a>
+<a href="{{ '/assets/mechatronics-media/safetycircuit.webp' | relative_url }}" aria-current="false" data-caption="Bench setup with control components and circuit notes.">Bench test</a>
+</div></figure><h3>Linear actuator controls</h3><p>I designed and wired a three-wire control circuit for a linear actuator. The work involved translating push-button commands into control states and fitting the circuit into an existing DC power supply enclosure.</p><div class="refs"><a href="{{ '/assets/mechatronics-media/3wirediagram.png' | relative_url }}" >Circuit diagram</a> <a href="{{ '/assets/mechatronics-media/flowdiagram.png' | relative_url }}" >State diagram</a> <a href="{{ '/assets/mechatronics-media/powersupply.webp' | relative_url }}" >Power supply</a></div>
+</article>
+</div>
+</section>
+<section class="fieldwork"><div><div class="eyebrow">Field diagnostics · DT466E</div><h2>International 4700</h2>
+<p>I traced the dump bed controller wiring, checked the solenoid valve pack and repaired the PTO pressure switch. I also isolated a gauge circuit in the instrument cluster.</p></div>
+<figure class="truck"><a class="photo zoom" href="{{ '/assets/mechatronics-media/truck.webp' | relative_url }}"><img src="{{ '/assets/mechatronics-media/truck.webp' | relative_url }}" loading="lazy" alt="International 4700 with the bed raised"><span>Enlarge</span></a><figcaption aria-live="polite">International 4700 with the bed raised</figcaption><div class="thumbs" aria-label="Truck photos"><a href="{{ '/assets/mechatronics-media/truck.webp' | relative_url }}" aria-current="true" data-caption="International 4700 with the bed raised">Truck</a><a href="{{ '/assets/mechatronics-media/cluster.webp' | relative_url }}" aria-current="false" data-caption="Isolating circuits on instrument cluster and gauges">Cluster</a><a href="{{ '/assets/mechatronics-media/remote.webp' | relative_url }}" aria-current="false" data-caption="Remote handheld control for the hydraulic bed">Bed control</a><a href="{{ '/assets/mechatronics-media/valves.webp' | relative_url }}" aria-current="false" data-caption="Hydraulic solenoid valve pack">Valve pack</a><a href="{{ '/assets/mechatronics-media/pressure.webp' | relative_url }}" aria-current="false" data-caption="PTO pressure switch (Allison tranmission)">Pressure switch</a></div></figure></section><section id="projects">
+<div class="section-head"><h2>University projects</h2><span class="eyebrow">Grand Valley State University</span></div>
+<article class="fpga">
+<figure><a class="zoom" href="{{ '/assets/mechatronics-media/basys2.jpg' | relative_url }}"><img loading="lazy" src="{{ '/assets/mechatronics-media/basys2.jpg' | relative_url }}" alt="Digilent Basys 2 FPGA development board"></a><figcaption><a href="https://user-images.githubusercontent.com/59480727/90840193-a18a2080-e359-11ea-82a3-6b44a3bbcebb.jpeg">Basys 2 · Board reference photo</a></figcaption></figure>
+<div><h3>Emulated vending machine</h3><p>I used Verilog to emulate vending machine logic on a Digilent Basys 2 board with a Xilinx Spartan-3E FPGA.</p><div class="marks"><img src="{{ '/assets/mechatronics-media/verilog.svg' | relative_url }}" alt="">Verilog<img src="{{ '/assets/mechatronics-media/xilinx.svg' | relative_url }}" alt="Xilinx"></div></div></article>
+{% if site.data.data.university_projects.size > 0 %}
+{% for project in site.data.data.university_projects %}
+<article class="study"><h3>{{ project.title | escape }}</h3><p>{{ project.detail | escape }}{% assign project_key = project.title | downcase %}{% if project_key contains 'drill station' %}{% unless project.detail contains 'Studio 5000' %} RSLogix 5000 is now called Studio 5000 Logix Designer.{% endunless %}{% endif %}</p></article>
+{% endfor %}
+{% else %}
+<article class="study"><h3>Heavy lift assist</h3><p>I designed, sourced and wired controls for a linear actuator. Our five-person team built the device in-house using half the allocated budget.</p></article>
+<article class="study"><h3>Automated drill station</h3><p>I programmed the PLC sequence in RSLogix 5000 (now Studio 5000 Logix Designer) and built a PanelView Plus interface in FactoryTalk View Machine Edition.</p></article>
+<article class="study"><h3>Pick-and-place robot</h3><p>I used inverse kinematics to map position and orientation and programmed the four-degree-of-freedom robot in C and Python.</p></article>
+<article class="study"><h3>Wireless maze robot</h3><p>I coordinated the final mechanical design in SOLIDWORKS and worked on circuits, state machines and PID feedback control.</p></article>
+{% endif %}
+</section>
+</main>
+<footer><a href="{{ '/' | relative_url }}">← Return to résumé</a><a href="#top">Back to top ↑</a></footer>
+</div>
+<dialog aria-label="Enlarged photograph"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+<script>
+document.querySelectorAll('.thumbs a').forEach(link=>{
+  link.addEventListener('click',e=>{
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const fig=link.closest('figure'), full=fig.querySelector('.photo'), img=full.querySelector('img');
+    full.href=link.href;
+    img.src=link.href;
+    fig.querySelector('figcaption').textContent=img.alt=link.dataset.caption;
+    fig.querySelectorAll('.thumbs a').forEach(a=>a.setAttribute('aria-current',String(a===link)));
+  });
+});
+const viewer=document.querySelector('dialog');
+document.querySelectorAll('.zoom,.refs a').forEach(a=>a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!viewer.showModal)return;
+ e.preventDefault();
+ const img=viewer.querySelector('img');
+ img.src=a.querySelector('img')?.src||a.href;
+ img.alt=a.querySelector('img')?.alt||a.textContent;
+ viewer.showModal();
+}));
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+</script>
+</body></html>

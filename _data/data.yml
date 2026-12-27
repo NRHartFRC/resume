@@ -329,7 +329,7 @@ projects:
   assignments:
     - title: Mechatronics
       link: "/resume/mechatronics"
-      tagline: "Designed and implemented a custom, three-wire safety circuit for an off-the-shelf linear actuator. Performed equipment maintenance on a diesel truck and a backhoe/loader. Troubleshooting relevant circuitry, including: fuses, wiring, rocker switches, solenoids, relays, ignition switch, thermocouple, ECU, and pressure switch. Fixed 2-stroke engine for an outboard boat motor after troubleshooting ignition system and impeller. Designed, programmed, built, tested and 'tuned' a self-balancing robot."
+      tagline: "Explore embedded controls, motor simulation, Team 6128 robotics, FPGA design and more. Designed and implemented a custom, three-wire safety circuit for an off-the-shelf linear actuator. Performed equipment maintenance on a diesel truck and a backhoe/loader. Troubleshooting relevant circuitry, including: fuses, wiring, rocker switches, solenoids, relays, ignition switch, thermocouple, ECU, and pressure switch. Designed, programmed, built, tested and 'tuned' a self-balancing robot."
 
     - title: Automotive Design Engineering
       link: "/resume/portfolio"
@@ -452,9 +452,10 @@ skills:
     related:
       - label: Hardware platforms
         items:
+          - Arduino
+          - Microchip PIC
           - TI MSP430
           - TI MSPM0
-          - Microchip PIC
           - Xilinx hardware
       - label: Communication
         items:
@@ -603,7 +604,7 @@ skills:
     radar_color: "#B6531C"
     tools:
       - name: RSLogix 5000 / Studio 5000
-        radar_name: Logix 5000
+        radar_name: Studio 5000
         level: 90%
       - name: Ladder logic
         level: 90%

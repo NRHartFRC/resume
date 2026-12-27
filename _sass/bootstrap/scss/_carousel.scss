@@ -12,6 +12,7 @@
   position: relative;
   margin-top: 20px;
   -webkit-user-select: none; /* Add the WebKit callout style to the carousel container */
+  user-select: none;
 }
 
 .carousel-inner {
@@ -244,5 +245,6 @@
   max-width: 100%;
   height: auto;
   -webkit-user-select: none; /* Add the WebKit callout style to images */
+  user-select: none;
 }
 
